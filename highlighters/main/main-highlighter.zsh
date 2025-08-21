@@ -373,6 +373,13 @@ _zsh_highlight_highlighter_main_paint()
     'cpulimit' elp:ivz # cpulimit 0.2
     'ktrace' fgpt:aBCcdiT
   )
+  if (( $+ZSH_HIGHLIGHT_PRECOMMANDS )); then
+    local key value
+    for key value in "${(@kv)ZSH_HIGHLIGHT_PRECOMMANDS}"; do
+      precommand_options[$key]="$value"
+    done
+  fi
+
   # Commands that would need to skip one positional argument:
   #    flock
   #    ssh
